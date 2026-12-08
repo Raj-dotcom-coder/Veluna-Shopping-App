@@ -13,37 +13,18 @@
   </head>
   <body>
     <div data-component="navbar"></div>
-    <main class="auth-wrap container">
+    <main class="auth-wrap container page-content">
       <section class="auth-card clay-panel">
         <span class="eyebrow">WELCOME BACK</span>
         <div class="text-font">Good to see you.</div>
         <p class="muted">Sign in to continue your Fashion experience.</p>
         <form id="login-form">
-          <label class="form-label">Email address</label
-          ><input
-            class="clay-input"
-            type="email"
-            name="email"
-            autocomplete="email"
-            required
-            placeholder="you@example.com"
-          /><label class="form-label">Password</label>
+          <label class="form-label">Email address</label>
+          <input class="clay-input" type="email" name="email" autocomplete="email" required placeholder="you@example.com"/>
+          <label class="form-label">Password</label>
           <div class="password-row">
-            <input
-              class="clay-input"
-              type="password"
-              id="login-password"
-              name="password"
-              required
-              minlength="6"
-              placeholder="Enter your password"
-            /><button
-              class="btn-soft"
-              type="button"
-              data-toggle-password="login-password"
-            >
-              Show
-            </button>
+            <input class="clay-input" type="password" id="login-password" name="password" required minlength="6" placeholder="Enter your password"/>
+            <button class="btn-soft" type="button" data-toggle-password="login-password">Show</button>
           </div>
           <div class="auth-options">
             <label><input type="checkbox" name="remember" /> Remember me</label
