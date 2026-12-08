@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+      name="description"
+      content="Manage your Fashion Store profile, orders, addresses, and preferences."
+    />
+    <title>My Profile | Fashion Store</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/profile.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+    <script src="../js/main.js" defer></script>
+    <script src="../js/auth.js" defer></script>
+    <script src="../js/profile.js" defer></script>
+  </head>
+  <body>
+    <div data-component="navbar"></div>
+    <main class="container profile-page" hidden>
+      <header class="profile-heading">
+        <div>
+          <span class="eyebrow">YOUR ACCOUNT</span>
+          <h1 class="page-title">A little space of your own.</h1>
+          <p class="profile-intro">
+            Manage your details, keep an eye on your orders, and find your
+            saved favourites.
+          </p>
+        </div>
+        <span class="profile-demo-note">Sample account details</span>
+      </header>
+
+      <div class="profile-layout">
+        <aside class="profile-sidebar clay-panel">
+          <div class="profile-identity">
+            <div class="profile-avatar" data-profile-avatar role="img">
+              SP
+            </div>
+            <div>
+              <h2 data-profile-name>Customer</h2>
+              <p data-profile-email>customer@example.com</p>
+            </div>
+          </div>
+          <nav class="profile-nav" aria-label="Profile sections">
+            <button type="button" data-profile-section="personal-information" aria-current="page">Personal information</button>
+            <button type="button" data-profile-section="addresses">Addresses</button>
+            <button type="button" data-profile-section="payments">Payments</button>
+            <button type="button" data-profile-section="orders">Orders &amp; returns</button>
+            <button type="button" data-profile-section="coupons">Coupons</button>
+            <button type="button" data-profile-section="reviews">Reviews &amp; ratings</button>
+            <button type="button" data-profile-section="notifications">Notifications</button>
+            <button type="button" data-profile-section="wishlist">Wishlist</button>
+            <button type="button" data-profile-section="terms">Terms &amp; conditions</button>
+          </nav>
+          <a class="profile-signout" href="../auth/login.html" data-logout>Log out <span aria-hidden="true">↗</span></a>
+        </aside>
+
+        <div class="profile-content">
+          <section class="profile-section clay-panel" id="personal-information" aria-labelledby="personal-title" data-profile-panel>
+            <div class="profile-section-heading">
+              <div>
+                <span class="profile-section-kicker">ACCOUNT DETAILS</span>
+                <h2 id="personal-title">Personal information</h2>
+              </div>
+              <a class="profile-text-link" href="../pages/contact.html">Update details <span aria-hidden="true">↗</span></a>
+            </div>
+            <dl class="profile-detail-grid">
+              <div><dt>Full name</dt><dd data-profile-name>Customer</dd></div>
+              <div><dt>Email address</dt><dd data-profile-email>customer@example.com</dd></div>
+              <div><dt>Mobile number</dt><dd data-profile-phone>Not provided</dd></div>
+              <div><dt>Date of birth</dt><dd>18 April 1996</dd></div>
+            </dl>
+          </section>
+
+          <section class="profile-section clay-panel" id="addresses" aria-labelledby="addresses-title" data-profile-panel hidden>
+            <div class="profile-section-heading">
+              <div>
+                <span class="profile-section-kicker">DELIVERY &amp; BILLING</span>
+                <h2 id="addresses-title">Saved addresses</h2>
+              </div>
+              <button class="button profile-add-address" type="button" data-add-address>Add address</button>
+            </div>
+            <div class="profile-address-list" data-address-list></div>
+            <form class="profile-address-form" data-address-form hidden>
+              <input type="hidden" name="id" />
+              <div class="profile-address-fields">
+                <label>Address label
+                  <select name="label" required>
+                    <option value="Home">Home</option>
+                    <option value="Work">Work</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </label>
+                <label>Full name<input name="name" autocomplete="name" required /></label>
+                <label class="profile-address-wide">Street address<input name="street" autocomplete="street-address" required /></label>
+                <label>City<input name="city" autocomplete="address-level2" required /></label>
+                <label>State<input name="state" autocomplete="address-level1" required /></label>
+                <label>Postal code<input name="postalCode" autocomplete="postal-code" required /></label>
+                <label>Country<input name="country" autocomplete="country-name" required /></label>
+                <label class="profile-address-wide">Phone number<input name="phone" type="tel" autocomplete="tel" required /></label>
+              </div>
+              <div class="profile-address-form-actions">
+                <button class="button" type="submit">Save address</button>
+                <button class="btn-soft" type="button" data-cancel-address>Cancel</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="profile-section clay-panel" id="payments" aria-labelledby="payments-title" data-profile-panel hidden>
+            <div class="profile-section-heading">
+              <div>
+                <span class="profile-section-kicker">CHECKOUT, MADE SIMPLE</span>
+                <h2 id="payments-title">Payment methods</h2>
+              </div>
+              <span class="profile-section-kicker">NO PAYMENT DETAILS SAVED</span>
+            </div>
+            <p class="profile-empty-state">You haven’t saved any payment methods.</p>
+          </section>
+
+          <section class="profile-section clay-panel" id="orders" aria-labelledby="orders-title" data-profile-panel hidden>
+            <div class="profile-section-heading">
+              <div>
+                <span class="profile-section-kicker">THE GOOD THINGS ARE ON THEIR WAY</span>
+                <h2 id="orders-title">Orders &amp; returns</h2>
+              </div>
+              <a class="profile-text-link" href="../pages/contact.html">Order help <span aria-hidden="true">↗</span></a>
+            </div>
+            <p class="profile-empty-state">You don’t have any orders yet.</p>
+          </section>
+
+          <section class="profile-section clay-panel" id="coupons" aria-labelledby="coupons-title" data-profile-panel hidden>
+            <div class="profile-section-heading">
+              <div>
+                <span class="profile-section-kicker">A LITTLE SOMETHING EXTRA</span>
+                <h2 id="coupons-title">Coupons &amp; rewards</h2>
+              </div>
+            </div>
+            <div class="profile-coupon-grid">
+              <article class="profile-coupon">
+                <span class="profile-coupon-value">10% OFF</span>
+                <div><strong>WELCOME10</strong><p>On your next order above ₹1,499</p></div>
+                <span class="profile-coupon-expiry">Expires 31 Dec 2026</span>
+              </article>
+              <article class="profile-coupon profile-coupon-soft">
+                <span class="profile-coupon-value">₹250 OFF</span>
+                <div><strong>SOFTEDIT250</strong><p>On orders above ₹2,499</p></div>
+                <span class="profile-coupon-expiry">One-time use</span>
+              </article>
+            </div>
+          </section>
+
+          <section class="profile-section clay-panel" id="reviews" aria-labelledby="reviews-title" data-profile-panel hidden>
+            <div class="profile-section-heading">
+              <div>
+                <span class="profile-section-kicker">YOUR WORDS MATTER</span>
+                <h2 id="reviews-title">Reviews &amp; ratings</h2>
+              </div>
+              <a class="profile-text-link" href="../pages/products.html">Find something to review <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="profile-review-list" data-profile-reviews></div>
+          </section>
+
+          <section class="profile-section clay-panel" id="notifications" aria-labelledby="notifications-title" data-profile-panel hidden>
+            <div class="profile-section-heading">
+              <div>
+                <span class="profile-section-kicker">ONLY THE UPDATES YOU WANT</span>
+                <h2 id="notifications-title">Notifications</h2>
+              </div>
+            </div>
+            <div class="profile-notification-list">
+              <label class="profile-toggle-row"><span><strong>Order updates</strong><small>Confirmation, shipping, and delivery updates</small></span><input type="checkbox" checked aria-label="Enable order updates" /></label>
+              <label class="profile-toggle-row"><span><strong>Offers &amp; new arrivals</strong><small>Occasional notes about collections and offers</small></span><input type="checkbox" checked aria-label="Enable offers and new arrivals notifications" /></label>
+              <label class="profile-toggle-row"><span><strong>Product reviews</strong><small>A reminder after your order arrives</small></span><input type="checkbox" aria-label="Enable product review reminders" /></label>
+            </div>
+            <p class="profile-footnote">These sample preferences are not saved to an account.</p>
+          </section>
+
+          <section class="profile-section clay-panel" id="wishlist" aria-labelledby="wishlist-title" data-profile-panel hidden>
+            <div class="profile-section-heading">
+              <div>
+                <span class="profile-section-kicker">KEPT CLOSE</span>
+                <h2 id="wishlist-title">Your wishlist</h2>
+              </div>
+              <a class="profile-text-link" href="../pages/wishlist.html">Open wishlist <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="profile-wishlist-callout">
+              <span class="profile-wishlist-icon" aria-hidden="true">♡</span>
+              <p>Keep the pieces you love close, and come back to them whenever you like.</p>
+              <a class="btn-soft" href="../pages/wishlist.html">View saved pieces</a>
+            </div>
+          </section>
+
+          <section class="profile-section profile-terms clay-panel" id="terms" aria-labelledby="terms-title" data-profile-panel hidden>
+            <div class="profile-section-heading">
+              <div>
+                <span class="profile-section-kicker">THE IMPORTANT BITS</span>
+                <h2 id="terms-title">Terms &amp; conditions</h2>
+              </div>
+            </div>
+            <ul>
+              <li>Prices, offers, and coupon eligibility are subject to change and may have minimum order requirements.</li>
+              <li>Returns and replacements depend on the item being eligible and requested within the applicable return window.</li>
+              <li>Delivery estimates are indicative and may change due to courier or service conditions.</li>
+              <li>Keep your account and contact details secure and up to date.</li>
+            </ul>
+            <a class="profile-text-link" href="../pages/contact.html">Questions about these terms? Contact us <span aria-hidden="true">↗</span></a>
+          </section>
+        </div>
+      </div>
+    </main>
+    <div data-component="footer"></div>
+  </body>
+</html>

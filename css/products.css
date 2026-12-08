@@ -1,0 +1,119 @@
+.shop-toolbar {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 1rem;
+}
+
+.product-review-section {
+  grid-column: 1 / -1;
+  width: 100%;
+  padding-top: 30px;
+  border-top: 1px solid rgba(48, 48, 75, 0.1);
+}
+
+.product-review-section-heading {
+  margin-bottom: 20px;
+}
+
+.product-review-section-heading .eyebrow {
+  font-size: 0.72rem;
+}
+
+.product-review-section-heading h2 {
+  margin: 8px 0 0;
+  font-family: Georgia, serif;
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+}
+
+.product-review-list {
+  display: grid;
+  gap: 14px;
+  max-width: 760px;
+}
+
+.product-review-empty {
+  margin: 0;
+  padding: 18px;
+  border: 1px dashed rgba(122, 118, 155, 0.28);
+  border-radius: 16px;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.35);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.product-review {
+  padding: 16px;
+  border: 1px solid rgba(122, 118, 155, 0.12);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.product-review-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.product-review-heading strong {
+  font-size: 0.88rem;
+}
+
+.product-review-heading time {
+  color: var(--muted);
+  font-size: 0.74rem;
+}
+
+.product-review-stars {
+  margin-top: 8px;
+  color: #c88d48;
+  letter-spacing: 0.08em;
+}
+
+.product-review > p {
+  margin: 8px 0 0;
+  color: #626278;
+  font-size: 0.84rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.product-review-form {
+  display: grid;
+  gap: 10px;
+  max-width: 680px;
+  margin-top: 24px;
+}
+
+.product-review-form .form-label {
+  margin: 4px 0 0;
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.product-review-form select {
+  max-width: 260px;
+}
+
+.product-review-form textarea {
+  resize: vertical;
+}
+
+.product-review-form .button {
+  justify-self: start;
+  margin-top: 4px;
+}
+
+.product-review-sign-in {
+  margin: 20px 0 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.product-review-sign-in a {
+  color: #625e86;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

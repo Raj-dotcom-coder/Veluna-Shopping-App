@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+<header class="site-header">
+  <nav class="site-nav container" aria-label="Main navigation">
+    <a class="site-logo" data-page="index.html" aria-label="Veluna home">
+      <img data-asset="assets/images/veluna-logo.png" alt="Veluna" />
+    </a>
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="primary-navigation"
+    >
+      <span class="visually-hidden">Toggle navigation</span>
+      <span aria-hidden="true">&#9776</span>
+    </button>
+    <ul class="nav-links" id="primary-navigation">
+      <li><a data-page="index.html">Home</a></li>
+      <li><a data-page="pages/products.html">Products</a></li>
+      <li><a data-page="pages/about.html">About</a></li>
+      <li><a data-page="pages/contact.html">Contact</a></li>
+      <li><a data-page="pages/wishlist.html">Saved</a></li>
+      <li data-auth-required hidden><a data-page="pages/profile.html">Profile</a></li>
+      <li>
+        <a data-page="pages/cart.html">Bag <span data-cart-count>0</span></a>
+      </li>
+      <li data-logged-out><a class="nav-auth-link" data-page="auth/login.html">Login</a></li>
+      <li>
+        <a class="nav-auth-link nav-signup" data-page="auth/signup.html" data-logged-out>Sign up</a>
+      </li>
+      <li data-auth-required hidden><a class="nav-auth-link" href="#" data-logout>Log out</a></li>
+    </ul>
+  </nav>
+</header>
+</body>
+</html>

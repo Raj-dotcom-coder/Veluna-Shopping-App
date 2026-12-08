@@ -1,0 +1,1 @@
+Place your logo, banners, product/category images, icons and font files in the matching folders.

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Checkout | Fashion</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/cart.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+    <script src="../js/main.js" defer></script>
+    <script src="../js/cart.js" defer></script>
+    <script src="../js/auth.js" defer></script>
+  </head>
+  <body>
+    <div data-component="navbar"></div>
+    <main class="container">
+      <span class="eyebrow">ALMOST YOURS</span>
+      <div class="page-title text-font">Checkout.</div>
+      <div class="checkout-layout">
+        <form id="checkout-form" class="clay-panel checkout-form">
+          <h2>Delivery details</h2>
+          <div class="form-grid">
+            <input name="name" required placeholder="Full name" /><input
+              type="email"
+              name="email"
+              required
+              placeholder="Email"
+            /><input
+              class="full"
+              name="address"
+              required
+              placeholder="Street address"
+            /><input name="city" required placeholder="City" /><input
+              name="pin"
+              required
+              placeholder="PIN code"
+            /><select class="full" required>
+              <option value="">Choose demo payment method</option>
+              <option>Cash on delivery (demo)</option>
+              <option>Online payment (demo)</option>
+            </select>
+          </div>
+          <button class="btn-clay" type="submit">Place demo order</button>
+        </form>
+        <div id="checkout-summary" class="clay-panel order-summary"></div>
+      </div>
+    </main>
+    <div data-component="footer"></div>
+  </body>
+</html>

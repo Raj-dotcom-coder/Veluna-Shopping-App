@@ -1,0 +1,72 @@
+.auth-wrap {
+  min-height: 75vh;
+  display: grid;
+  place-items: center;
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+.auth-card {
+  width: min(100%, 500px);
+  padding: clamp(1.5rem, 5vw, 3rem);
+}
+.auth-card .text-font {
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  font-weight: 800;
+  margin: 0.5rem 0;
+}
+.auth-card .form-label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin: 12px 0 7px;
+}
+.auth-card .clay-input {
+  margin-bottom: 14px;
+}
+.password-row {
+  display: grid;
+  grid-template-columns: 1fr 68px;
+  gap: 8px;
+}
+.password-row .btn-soft {
+  min-height: 50px;
+}
+.auth-options,
+.auth-agree,
+.auth-switch {
+  text-align: center;
+}
+.auth-options {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 18px 0;
+}
+.auth-options label,
+.auth-agree {
+  font-size: 0.85rem;
+}
+.auth-agree {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 18px 0;
+}
+.auth-agree input,
+.auth-options input {
+  width: auto;
+  min-height: auto;
+  box-shadow: none;
+}
+.auth-submit {
+  width: 100%;
+}
+.auth-switch {
+  margin: 24px 0 0;
+}
+.demo-note {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-align: center;
+}

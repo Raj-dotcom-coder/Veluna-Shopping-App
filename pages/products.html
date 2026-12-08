@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Browse products from Fashion Store." />
+    <title>Products | Fashion Store</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/products.css" />
+    <link rel="stylesheet" href="../css/cart.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+    <script src="../js/main.js" defer></script>
+    <script src="../js/products.js" defer></script>
+  </head>
+  <body>
+    <div data-component="navbar"></div>
+    <main class="container">
+      <span class="eyebrow">THE COLLECTION</span>
+      <div class="page-title text-font">Pieces for every day.</div>
+      <div class="shop-toolbar">
+        <input
+          id="product-search"
+          type="search"
+          placeholder="Search the collection"
+          aria-label="Search products"
+        />
+        <select id="category-filter" aria-label="Filter by category">
+          <option>All</option>
+          <option>Women</option>
+          <option>Men</option>
+          <option>Accessories</option>
+        </select>
+        <select id="sort-filter" aria-label="Sort products">
+          <option value="featured">Featured</option>
+          <option value="low">Price: low to high</option>
+          <option value="high">Price: high to low</option>
+        </select>
+      </div>
+      <section
+        class="product-grid"
+        id="all-products"
+        aria-label="Products">
+       </section>
+    </main>
+    <div data-component="footer"></div>
+  </body>
+</html>
+</div>
+</body>
+</html>
