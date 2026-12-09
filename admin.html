@@ -1,0 +1,649 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Panel | Veluna</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/profile.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <script src="../js/main.js" defer></script>
+    <script src="../js/admin.js" defer></script>
+</head>
+
+<body>
+<div class="profile-layout">
+
+    <!-- Sidebar -->
+
+    <aside class="profile-sidebar clay-panel">
+
+        <div class="profile-identity">
+            <div class="profile-avatar">SP</div>
+
+            <div>
+                <h2>Admin</h2>
+                <p>hello@fashion.studio</p>
+            </div>
+        </div>
+
+        <nav class="Admin-nav">
+
+            <button data-section="admin">Admin Panel</button>
+            <button data-section="dashboard">Dashboard</button>
+            <button data-section="products">Product Management</button>
+            <button data-section="categories">Category Management</button>
+            <button data-section="orders">Order Management</button>
+            <button data-section="customers">Customer Management</button>
+            <button data-section="inventory">Inventory Management</button>
+            <button data-section="payments">Payment Management</button>
+            <button data-section="coupons">Discount & Coupon Management</button>
+            <button data-section="reviews">Review & Rating Management</button>
+            <button data-section="content">Website Content Management</button>
+
+        </nav>
+
+        <a class="profile-signout" href="../auth/login.html" data-logout>
+            Log out ↗
+        </a>
+
+    </aside>
+    <main class="admin-content">
+
+        <!-- Admin Panel -->
+
+        <section id="admin" class="admin-section active">
+            <h1>Admin Panel</h1>
+            <p>Welcome to Veluna Administration Panel.</p>
+        </section>
+<!-- DASHBOARD SECTION -->
+<section id="dashboard" class="admin-section">
+
+    <div class="dashboard-heading">
+        <div>
+            <h1>Dashboard Overview</h1>
+            <p>Welcome back! Here's what's happening with your store.</p>
+        </div>
+        <select class="dashboard-date" id="dashboard-period" aria-label="Dashboard reporting period">
+            <option value="month">This Month</option>
+            <option value="week">This Week</option>
+            <option value="year">This Year</option>
+        </select>
+    </div>
+
+    <!-- TOP STATISTICS -->
+    <div class="dashboard-stats">
+
+        <div class="dashboard-card purple">
+            <div class="stat-top">
+                <div>
+                    <span>NEW ORDERS</span>
+                    <h2>35673</h2>
+                    <small>2.00% (30 days)</small>
+                </div>
+                <div class="stat-icon">🛍</div>
+            </div>
+            <div class="mini-chart">
+                <svg viewBox="0 0 220 55" preserveAspectRatio="none">
+                    <path d="M0 40 L20 30 L40 38 L60 22 L80 30 L100 26 L120 40 L140 25 L160 35 L180 8 L200 30 L220 20"
+                          fill="none" stroke="white" stroke-width="3"/>
+                    <path d="M0 48 L20 40 L40 44 L60 34 L80 40 L100 35 L120 47 L140 37 L160 42 L180 22 L200 39 L220 32"
+                          fill="none" stroke="white" opacity=".5" stroke-width="2"/>
+                </svg>
+            </div>
+        </div>
+
+        <div class="dashboard-card green">
+            <div class="stat-top">
+                <div>
+                    <span>TOTAL INCOME</span>
+                    <h2>$14,966</h2>
+                    <small>Increased by 7.35%</small>
+                </div>
+                <div class="stat-icon">＄</div>
+            </div>
+            <div class="mini-bars">
+                <i style="height:15px"></i>
+                <i style="height:25px"></i>
+                <i style="height:40px"></i>
+                <i style="height:22px"></i>
+                <i style="height:32px"></i>
+                <i style="height:18px"></i>
+                <i style="height:35px"></i>
+                <i style="height:25px"></i>
+                <i style="height:42px"></i>
+                <i style="height:30px"></i>
+                <i style="height:18px"></i>
+                <i style="height:38px"></i>
+            </div>
+        </div>
+
+        <div class="dashboard-card blue">
+            <div class="stat-top">
+                <div>
+                    <span>TOTAL EXPENSE</span>
+                    <h2>26526</h2>
+                    <small>Increased by 7.35%</small>
+                </div>
+                <div class="stat-icon">▤</div>
+            </div>
+            <div class="mini-chart">
+                <svg viewBox="0 0 220 55" preserveAspectRatio="none">
+                    <polyline points="0,35 35,25 70,34 105,15 140,30 175,5 220,20"
+                              fill="none" stroke="white" stroke-width="2"/>
+                    <polyline points="0,43 35,32 70,40 105,25 140,38 175,20 220,30"
+                              fill="none" stroke="white" stroke-width="2"/>
+                </svg>
+            </div>
+        </div>
+
+        <div class="dashboard-card orange">
+            <div class="stat-top">
+                <div>
+                    <span>NEW USERS</span>
+                    <h2>32566</h2>
+                    <small>54.1% less earnings</small>
+                </div>
+                <div class="stat-icon">●</div>
+            </div>
+            <div class="mini-bars">
+                <i style="height:30px"></i>
+                <i style="height:42px"></i>
+                <i style="height:28px"></i>
+                <i style="height:48px"></i>
+                <i style="height:35px"></i>
+                <i style="height:25px"></i>
+                <i style="height:40px"></i>
+                <i style="height:20px"></i>
+                <i style="height:45px"></i>
+                <i style="height:30px"></i>
+                <i style="height:38px"></i>
+                <i style="height:25px"></i>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- SUMMARY AND TOP PRODUCTS -->
+    <div class="dashboard-middle">
+
+        <div class="dashboard-panel summary-panel">
+
+            <div class="panel-heading">
+                <h3>Summary</h3>
+            </div>
+
+            <div class="summary-numbers">
+                <div>
+                    <strong>$12,920</strong>
+                    <span>Products</span>
+                </div>
+                <div class="selected-summary">
+                    <strong>64.54 M</strong>
+                    <span>Sales</span>
+                </div>
+                <div>
+                    <strong>24.38 B</strong>
+                    <span>Cost</span>
+                </div>
+                <div>
+                    <strong>36.72 M</strong>
+                    <span>Revenue</span>
+                </div>
+            </div>
+
+            <div class="sales-chart">
+                <svg viewBox="0 0 600 250" preserveAspectRatio="none">
+
+                    <defs>
+                        <linearGradient id="salesFill" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#ed7781" stop-opacity=".95"/>
+                            <stop offset="100%" stop-color="#ed7781" stop-opacity=".8"/>
+                        </linearGradient>
+                    </defs>
+
+                    <g class="chart-grid">
+                        <line x1="35" y1="15" x2="590" y2="15"/>
+                        <line x1="35" y1="65" x2="590" y2="65"/>
+                        <line x1="35" y1="115" x2="590" y2="115"/>
+                        <line x1="35" y1="165" x2="590" y2="165"/>
+                        <line x1="35" y1="215" x2="590" y2="215"/>
+                    </g>
+
+                    <path d="M35 145
+                             C85 125 100 85 160 100
+                             S245 135 300 112
+                             S380 110 430 145
+                             S505 175 590 25
+                             L590 215 L35 215 Z"
+                          fill="url(#salesFill)"/>
+
+                    <path d="M35 145
+                             C85 125 100 85 160 100
+                             S245 135 300 112
+                             S380 110 430 145
+                             S505 175 590 25"
+                          fill="none" stroke="#e45d6b" stroke-width="3"/>
+
+                    <g class="chart-labels">
+                        <text x="35" y="235">Aug</text>
+                        <text x="145" y="235">Sep</text>
+                        <text x="255" y="235">Oct</text>
+                        <text x="365" y="235">Nov</text>
+                        <text x="475" y="235">Dec</text>
+                        <text x="575" y="235">Jan</text>
+                    </g>
+
+                </svg>
+            </div>
+
+        </div>
+
+
+        <!-- TOP SELLING PRODUCTS -->
+
+        <div class="dashboard-panel top-products">
+
+            <div class="panel-heading">
+                <h3>Top Selling Products</h3>
+            </div>
+
+            <div class="top-product-row">
+                <div class="product-thumb">🎒</div>
+                <div class="product-info">
+                    <h4>Everyday Backpack</h4>
+                    <span>★★★★☆</span>
+                    <small>Accessories · Best Seller</small>
+                </div>
+                <div class="product-price">
+                    <strong>₹1,299</strong>
+                    <small>Sales</small>
+                </div>
+            </div>
+
+            <div class="top-product-row">
+                <div class="product-thumb">👕</div>
+                <div class="product-info">
+                    <h4>Classic Cotton Tee</h4>
+                    <span>★★★★★</span>
+                    <small>Men · Popular</small>
+                </div>
+                <div class="product-price">
+                    <strong>₹899</strong>
+                    <small>Sales</small>
+                </div>
+            </div>
+
+            <div class="top-product-row">
+                <div class="product-thumb">👜</div>
+                <div class="product-info">
+                    <h4>Sculpted Mini Bag</h4>
+                    <span>★★★★☆</span>
+                    <small>Women · Trending</small>
+                </div>
+                <div class="product-price">
+                    <strong>₹1,499</strong>
+                    <small>Sales</small>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- BOTTOM PANELS -->
+
+    <div class="dashboard-bottom">
+
+        <!-- ORDER ACTIVITY -->
+
+        <div class="dashboard-panel activity-panel">
+
+            <div class="panel-heading">
+                <h3>Order Activity</h3>
+                <button class="more-btn" type="button">•••</button>
+            </div>
+
+            <div class="activity-item">
+                <div class="activity-icon yellow">✓</div>
+                <div>
+                    <strong>Delivered</strong>
+                    <p>Everyday Linen Shirt</p>
+                </div>
+                <small>25 mins ago</small>
+            </div>
+
+            <div class="activity-item">
+                <div class="activity-icon purple-bg">🛒</div>
+                <div>
+                    <strong>New Order</strong>
+                    <p>Classic Cotton Tee</p>
+                </div>
+                <small>10 hours ago</small>
+            </div>
+
+            <div class="activity-item">
+                <div class="activity-icon blue-bg">▣</div>
+                <div>
+                    <strong>Dispatched</strong>
+                    <p>Relaxed Fit Overshirt</p>
+                </div>
+                <small>13 hours ago</small>
+            </div>
+
+            <div class="activity-item">
+                <div class="activity-icon green-bg">✓</div>
+                <div>
+                    <strong>Received</strong>
+                    <p>Sculpted Mini Bag</p>
+                </div>
+                <small>19 days ago</small>
+            </div>
+
+        </div>
+
+
+        <!-- RECENT PRODUCTS -->
+
+        <div class="dashboard-panel recent-products">
+
+            <div class="panel-heading">
+                <h3>Recent Products</h3>
+                <button class="more-btn" type="button">•••</button>
+            </div>
+
+            <div class="recent-product-content">
+                <h4>New Collection</h4>
+
+                <div class="fashion-banner">
+                    <div class="banner-overlay">
+                        <span>NEW SEASON</span>
+                        <h2>Discover<br> Your Style</h2>
+                        <p>Explore the latest collection</p>
+                    </div>
+                </div>
+
+                <div class="banner-dots">● ○ ○</div>
+            </div>
+
+        </div>
+
+
+        <!-- CUSTOMER ACTIVITY -->
+
+        <div class="dashboard-panel customer-panel">
+
+            <div class="panel-heading">
+                <h3>Recent Customers</h3>
+                <button class="more-btn" type="button">•••</button>
+            </div>
+
+            <div class="customer-row">
+                <div class="customer-avatar">LA</div>
+                <div>
+                    <strong>Lottie Arnold</strong>
+                    <small>ORD-10834</small>
+                </div>
+                <span>🛍️</span>
+            </div>
+
+            <div class="customer-row">
+                <div class="customer-avatar avatar-two">AM</div>
+                <div>
+                    <strong>Alan Macedo</strong>
+                    <small>ORD-10835</small>
+                </div>
+                <span>👕</span>
+            </div>
+
+            <div class="customer-row">
+                <div class="customer-avatar avatar-three">BT</div>
+                <div>
+                    <strong>Bruce Tran</strong>
+                    <small>ORD-10836</small>
+                </div>
+                <span>👜</span>
+            </div>
+
+            <div class="customer-row">
+                <div class="customer-avatar avatar-four">MH</div>
+                <div>
+                    <strong>Mina Harper</strong>
+                    <small>ORD-10837</small>
+                </div>
+                <span>👗</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+        <!-- Products -->
+
+        <section id="products" class="admin-section">
+            <h1>Product Management</h1>
+
+            <div class="admin-toolbar">
+                <input id="product-search" type="search" placeholder="Search products..." aria-label="Search products">
+                <button type="button" data-add-product class="button">+ Add Product</button>
+            </div>
+
+            <div class="admin-table-wrapper"><table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Product Name</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-products"></tbody>
+            </table></div>
+        </section>
+
+
+        <!-- Categories -->
+
+        <section id="categories" class="admin-section">
+            <h1>Category Management</h1>
+
+            <button type="button" data-add-category class="button">+ Add Category</button>
+
+            <div class="admin-table-wrapper"><table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Category Name</th>
+                        <th>Description</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-categories"></tbody>
+            </table></div>
+        </section>
+
+
+        <!-- Orders -->
+
+        <section id="orders" class="admin-section">
+            <h1>Order Management</h1>
+
+            <div class="admin-table-wrapper"><table>
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Date</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-orders"></tbody>
+            </table></div>
+        </section>
+
+
+        <!-- Customers -->
+
+        <section id="customers" class="admin-section">
+            <h1>Customer Management</h1>
+            <button type="button" data-add-customer class="button">+ Add Customer</button>
+
+            <div class="admin-table-wrapper"><table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-customers"></tbody>
+            </table></div>
+        </section>
+
+
+        <!-- Inventory -->
+
+        <section id="inventory" class="admin-section">
+            <h1>Inventory Management</h1>
+
+            <div class="admin-table-wrapper"><table>
+                <thead>
+                    <tr>
+                        <th>Product ID</th>
+                        <th>Product Name</th>
+                        <th>Available Stock</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-inventory"></tbody>
+            </table></div>
+        </section>
+
+
+        <!-- Payments -->
+
+        <section id="payments" class="admin-section">
+            <h1>Payment Management</h1>
+
+            <div class="admin-table-wrapper"><table>
+                <thead>
+                    <tr>
+                        <th>Transaction ID</th>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Amount</th>
+                        <th>Method</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-payments"></tbody>
+            </table></div>
+        </section>
+
+
+        <!-- Coupons -->
+
+        <section id="coupons" class="admin-section">
+            <h1>Discount & Coupon Management</h1>
+
+            <button type="button" data-add-coupon class="button">+ Create Coupon</button>
+
+            <div class="admin-table-wrapper"><table>
+                <thead>
+                    <tr>
+                        <th>Coupon Code</th>
+                        <th>Discount</th>
+                        <th>Expiry Date</th>
+                        <th>Usage Limit</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-coupons"></tbody>
+            </table></div>
+        </section>
+
+
+        <!-- Reviews -->
+
+        <section id="reviews" class="admin-section">
+            <h1>Review & Rating Management</h1>
+
+            <div class="admin-table-wrapper"><table>
+                <thead>
+                    <tr>
+                        <th>Customer</th>
+                        <th>Product</th>
+                        <th>Rating</th>
+                        <th>Review</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-reviews"></tbody>
+            </table></div>
+        </section>
+
+
+        <!-- Website Content -->
+
+        <section id="content" class="admin-section">
+            <h1>Website Content Management</h1>
+
+            <div class="content-box">
+                <h2>Homepage Banner</h2>
+                <input id="banner-image" type="file" accept="image/*">
+                <button type="button" id="upload-banner" class="button">Upload Banner</button>
+            </div>
+
+            <div class="content-box">
+                <h2>Website Announcement</h2>
+                <textarea id="announcement-text" placeholder="Enter announcement"></textarea>
+                <button type="button" id="update-announcement" class="button">Update Announcement</button>
+            </div>
+
+            <div class="content-box">
+                <h2>About Us Content</h2>
+                <textarea id="about-text" placeholder="Enter description"></textarea>
+                <button type="button" id="update-about" class="button">Update Content</button>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<dialog id="admin-modal" class="admin-modal">
+    <form id="admin-modal-form">
+        <div class="admin-modal-heading">
+            <h2 id="admin-modal-title">Edit item</h2>
+            <button type="button" id="admin-modal-close" aria-label="Close">×</button>
+        </div>
+        <div id="admin-modal-fields" class="admin-modal-fields"></div>
+        <div class="admin-modal-actions">
+            <button type="button" id="admin-modal-cancel" class="btn-soft">Cancel</button>
+            <button type="submit" class="button">Save</button>
+        </div>
+    </form>
+</dialog>
+
+</body>
+</html>
