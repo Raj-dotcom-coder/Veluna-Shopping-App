@@ -8,28 +8,26 @@
 
     <title>Admin Panel | Veluna</title>
 
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/profile.css">
-    <link rel="stylesheet" href="../css/admin.css">
-    <link rel="stylesheet" href="../css/responsive.css">
-    <script src="../js/main.js" defer></script>
-    <script src="../js/admin.js" defer></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/main.js" defer></script>
+    <script src="js/catalog.js" defer></script>
+    <script src="js/admin.js" defer></script>
 </head>
 
 <body>
-<div class="profile-layout">
+
+<div class="profile-layout admin-layout">
 
     <!-- Sidebar -->
 
-    <aside class="profile-sidebar clay-panel">
+    <aside class="profile-sidebar admin-sidebar clay-panel">
 
-        <div class="profile-identity">
-            <div class="profile-avatar">SP</div>
-
-            <div>
-                <h2>Admin</h2>
-                <p>hello@fashion.studio</p>
-            </div>
+        <div class="admin-brand">
+            <span class="eyebrow">VELUNA STUDIO</span>
+            <h2>Admin Suite</h2>
         </div>
 
         <nav class="Admin-nav">
@@ -48,24 +46,174 @@
 
         </nav>
 
-        <a class="profile-signout" href="../auth/login.html" data-logout>
-            Log out ↗
-        </a>
+        <div class="admin-sidebar-footer">
+            <a class="admin-store-link" href="index.html">← View Storefront</a>
+            <a class="profile-signout" href="auth/login.html" data-logout>
+                Log out ↗
+            </a>
+        </div>
 
     </aside>
-    <main class="admin-content">
+
+    <div class="admin-main">
+        <header class="admin-topbar">
+            <div class="admin-topbar-meta">
+                <span class="eyebrow">VELUNA WORKSPACE</span>
+                <p>Store Operations &amp; Studio Control</p>
+            </div>
+            <div class="admin-profile-identity">
+                <div class="profile-avatar">Ad</div>
+                <div>
+                    <h2>Admin</h2>
+                    <p>hello@fashion.studio</p>
+                </div>
+            </div>
+        </header>
+
+        <main class="admin-content">
 
         <!-- Admin Panel -->
 
         <section id="admin" class="admin-section active">
-            <h1>Admin Panel</h1>
-            <p>Welcome to Veluna Administration Panel.</p>
+            <div class="dashboard-heading">
+                <div>
+                    <span class="eyebrow">VELUNA ADMINISTRATION</span>
+                    <h1>Admin Panel</h1>
+                    <p>Welcome back to Veluna Studio. Manage catalog, orders, customers, and storefront content.</p>
+                </div>
+                <button type="button" class="button" data-section="dashboard">Open Dashboard ↗</button>
+            </div>
+
+            <div class="dashboard-stats">
+                <div class="dashboard-card purple">
+                    <div class="stat-top">
+                        <div>
+                            <span>CATALOG ITEMS</span>
+                            <h2>4</h2>
+                            <small>Active across 3 categories</small>
+                        </div>
+                        <div class="stat-icon">👗</div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card green">
+                    <div class="stat-top">
+                        <div>
+                            <span>MONTHLY REVENUE</span>
+                            <h2>₹4,297</h2>
+                            <small>Recent store orders</small>
+                        </div>
+                        <div class="stat-icon">₹</div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card blue">
+                    <div class="stat-top">
+                        <div>
+                            <span>PENDING ORDERS</span>
+                            <h2>2</h2>
+                            <small>Ready for fulfillment</small>
+                        </div>
+                        <div class="stat-icon">📦</div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card orange">
+                    <div class="stat-top">
+                        <div>
+                            <span>LOW STOCK ALERTS</span>
+                            <h2>1</h2>
+                            <small>Classic Cotton Tee (3 left)</small>
+                        </div>
+                        <div class="stat-icon">✦</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-middle">
+                <div class="dashboard-panel">
+                    <div class="panel-heading">
+                        <h3>Quick Management</h3>
+                    </div>
+                    <div class="admin-quick-grid">
+                        <button type="button" class="admin-quick-card" data-section="products">
+                            <span class="admin-quick-badge">01</span>
+                            <strong>Product Management</strong>
+                            <small>Add, edit, or search catalog pieces</small>
+                        </button>
+                        <button type="button" class="admin-quick-card" data-section="orders">
+                            <span class="admin-quick-badge">02</span>
+                            <strong>Order Management</strong>
+                            <small>Update processing &amp; dispatch status</small>
+                        </button>
+                        <button type="button" class="admin-quick-card" data-section="inventory">
+                            <span class="admin-quick-badge">03</span>
+                            <strong>Inventory Management</strong>
+                            <small>Monitor stock levels &amp; restocks</small>
+                        </button>
+                        <button type="button" class="admin-quick-card" data-section="coupons">
+                            <span class="admin-quick-badge">04</span>
+                            <strong>Discount &amp; Coupons</strong>
+                            <small>Create promo codes &amp; limits</small>
+                        </button>
+                        <button type="button" class="admin-quick-card" data-section="reviews">
+                            <span class="admin-quick-badge">05</span>
+                            <strong>Reviews &amp; Ratings</strong>
+                            <small>Moderate customer feedback</small>
+                        </button>
+                        <button type="button" class="admin-quick-card" data-section="content">
+                            <span class="admin-quick-badge">06</span>
+                            <strong>Website Content</strong>
+                            <small>Update banner, banner text &amp; story</small>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="dashboard-panel">
+                    <div class="panel-heading">
+                        <h3>Studio Highlights</h3>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon purple-bg">✦</div>
+                        <div>
+                            <strong>New Season Edit Live</strong>
+                            <p>Women, Men &amp; Accessories collections synced</p>
+                        </div>
+                        <small>Active</small>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon green-bg">✓</div>
+                        <div>
+                            <strong>Promo Codes Running</strong>
+                            <p>VELUNA10 &amp; WELCOME500 available at checkout</p>
+                        </div>
+                        <small>2 active</small>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon yellow">!</div>
+                        <div>
+                            <strong>Low Inventory Watch</strong>
+                            <p>Classic Cotton Tee has 3 units remaining</p>
+                        </div>
+                        <button type="button" class="btn-soft admin-inline-btn" data-section="inventory">Restock</button>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon blue-bg">★</div>
+                        <div>
+                            <strong>Review Moderation</strong>
+                            <p>1 customer review waiting to be published</p>
+                        </div>
+                        <button type="button" class="btn-soft admin-inline-btn" data-section="reviews">Review</button>
+                    </div>
+                </div>
+            </div>
         </section>
 <!-- DASHBOARD SECTION -->
 <section id="dashboard" class="admin-section">
 
     <div class="dashboard-heading">
         <div>
+            <span class="eyebrow">ANALYTICS &amp; INSIGHTS</span>
             <h1>Dashboard Overview</h1>
             <p>Welcome back! Here's what's happening with your store.</p>
         </div>
@@ -362,15 +510,16 @@
             <div class="recent-product-content">
                 <h4>New Collection</h4>
 
-                <div class="fashion-banner">
+                <div class="fashion-banner" id="new-collection-banner">
                     <div class="banner-overlay">
-                        <span>NEW SEASON</span>
-                        <h2>Discover<br> Your Style</h2>
-                        <p>Explore the latest collection</p>
+                        <span id="new-collection-tag">NEW SEASON</span>
+                        <h2 id="new-collection-title">Discover<br> Your Style</h2>
+                        <p id="new-collection-meta">Explore the latest collection</p>
                     </div>
                 </div>
 
-                <div class="banner-dots">● ○ ○</div>
+                <div class="banner-dots" id="new-collection-dots" aria-label="New collection slides"></div>
+                <div class="new-collection-list" id="new-collection-products"></div>
             </div>
 
         </div>
@@ -430,11 +579,17 @@
         <!-- Products -->
 
         <section id="products" class="admin-section">
-            <h1>Product Management</h1>
+            <div class="admin-section-header">
+                <div>
+                    <span class="eyebrow">CATALOG</span>
+                    <h1>Product Management</h1>
+                    <p>Add, edit, and organize pieces across your storefront.</p>
+                </div>
+                <button type="button" data-add-product class="button">+ Add Product</button>
+            </div>
 
             <div class="admin-toolbar">
-                <input id="product-search" type="search" placeholder="Search products..." aria-label="Search products">
-                <button type="button" data-add-product class="button">+ Add Product</button>
+                <input id="product-search" type="search" placeholder="Search products by name or category..." aria-label="Search products">
             </div>
 
             <div class="admin-table-wrapper"><table>
@@ -456,9 +611,14 @@
         <!-- Categories -->
 
         <section id="categories" class="admin-section">
-            <h1>Category Management</h1>
-
-            <button type="button" data-add-category class="button">+ Add Category</button>
+            <div class="admin-section-header">
+                <div>
+                    <span class="eyebrow">COLLECTIONS</span>
+                    <h1>Category Management</h1>
+                    <p>Curate and structure your product categories.</p>
+                </div>
+                <button type="button" data-add-category class="button">+ Add Category</button>
+            </div>
 
             <div class="admin-table-wrapper"><table>
                 <thead>
@@ -477,7 +637,13 @@
         <!-- Orders -->
 
         <section id="orders" class="admin-section">
-            <h1>Order Management</h1>
+            <div class="admin-section-header">
+                <div>
+                    <span class="eyebrow">FULFILLMENT</span>
+                    <h1>Order Management</h1>
+                    <p>Track customer purchases and update delivery statuses.</p>
+                </div>
+            </div>
 
             <div class="admin-table-wrapper"><table>
                 <thead>
@@ -498,8 +664,14 @@
         <!-- Customers -->
 
         <section id="customers" class="admin-section">
-            <h1>Customer Management</h1>
-            <button type="button" data-add-customer class="button">+ Add Customer</button>
+            <div class="admin-section-header">
+                <div>
+                    <span class="eyebrow">COMMUNITY</span>
+                    <h1>Customer Management</h1>
+                    <p>View and maintain customer contact records.</p>
+                </div>
+                <button type="button" data-add-customer class="button">+ Add Customer</button>
+            </div>
 
             <div class="admin-table-wrapper"><table>
                 <thead>
@@ -519,7 +691,13 @@
         <!-- Inventory -->
 
         <section id="inventory" class="admin-section">
-            <h1>Inventory Management</h1>
+            <div class="admin-section-header">
+                <div>
+                    <span class="eyebrow">STOCK CONTROL</span>
+                    <h1>Inventory Management</h1>
+                    <p>Keep track of available stock and low-inventory alerts.</p>
+                </div>
+            </div>
 
             <div class="admin-table-wrapper"><table>
                 <thead>
@@ -539,7 +717,13 @@
         <!-- Payments -->
 
         <section id="payments" class="admin-section">
-            <h1>Payment Management</h1>
+            <div class="admin-section-header">
+                <div>
+                    <span class="eyebrow">TRANSACTIONS</span>
+                    <h1>Payment Management</h1>
+                    <p>Review payment methods and reconcile transaction statuses.</p>
+                </div>
+            </div>
 
             <div class="admin-table-wrapper"><table>
                 <thead>
@@ -560,9 +744,14 @@
         <!-- Coupons -->
 
         <section id="coupons" class="admin-section">
-            <h1>Discount & Coupon Management</h1>
-
-            <button type="button" data-add-coupon class="button">+ Create Coupon</button>
+            <div class="admin-section-header">
+                <div>
+                    <span class="eyebrow">PROMOTIONS</span>
+                    <h1>Discount & Coupon Management</h1>
+                    <p>Create and manage seasonal codes and usage limits.</p>
+                </div>
+                <button type="button" data-add-coupon class="button">+ Create Coupon</button>
+            </div>
 
             <div class="admin-table-wrapper"><table>
                 <thead>
@@ -583,7 +772,13 @@
         <!-- Reviews -->
 
         <section id="reviews" class="admin-section">
-            <h1>Review & Rating Management</h1>
+            <div class="admin-section-header">
+                <div>
+                    <span class="eyebrow">FEEDBACK</span>
+                    <h1>Review & Rating Management</h1>
+                    <p>Publish or moderate customer reviews across products.</p>
+                </div>
+            </div>
 
             <div class="admin-table-wrapper"><table>
                 <thead>
@@ -604,29 +799,39 @@
         <!-- Website Content -->
 
         <section id="content" class="admin-section">
-            <h1>Website Content Management</h1>
-
-            <div class="content-box">
-                <h2>Homepage Banner</h2>
-                <input id="banner-image" type="file" accept="image/*">
-                <button type="button" id="upload-banner" class="button">Upload Banner</button>
+            <div class="admin-section-header">
+                <div>
+                    <span class="eyebrow">EDITORIAL</span>
+                    <h1>Website Content Management</h1>
+                    <p>Update your storefront hero banner, announcement bar, and brand story.</p>
+                </div>
             </div>
 
-            <div class="content-box">
-                <h2>Website Announcement</h2>
-                <textarea id="announcement-text" placeholder="Enter announcement"></textarea>
-                <button type="button" id="update-announcement" class="button">Update Announcement</button>
-            </div>
+            <div class="content-grid">
+                <div class="content-box">
+                    <h2>Homepage Banner</h2>
+                    <input id="banner-image" type="file" accept="image/*">
+                    <button type="button" id="upload-banner" class="button">Upload Banner</button>
+                </div>
 
-            <div class="content-box">
-                <h2>About Us Content</h2>
-                <textarea id="about-text" placeholder="Enter description"></textarea>
-                <button type="button" id="update-about" class="button">Update Content</button>
+                <div class="content-box">
+                    <h2>Website Announcement</h2>
+                    <textarea id="announcement-text" placeholder="Enter announcement"></textarea>
+                    <button type="button" id="update-announcement" class="button">Update Announcement</button>
+                </div>
+
+                <div class="content-box content-box-wide">
+                    <h2>About Us Content</h2>
+                    <textarea id="about-text" placeholder="Enter description"></textarea>
+                    <button type="button" id="update-about" class="button">Update Content</button>
+                </div>
             </div>
 
         </section>
 
     </main>
+
+    </div>
 
 </div>
 

@@ -405,11 +405,102 @@ document.addEventListener("DOMContentLoaded", () => {
     return String(product.tag || "").toUpperCase() === "BESTSELLER" ? 5 : 4;
   };
 
+  const getCatalogProducts = () => (
+    Array.isArray(window.FashionCatalog)
+      ? window.FashionCatalog
+      : (typeof products !== "undefined" && Array.isArray(products) ? products : [])
+  );
+
+  const resolveAsset = (path) => (
+    path ? (window.Fashion?.asset ? window.Fashion.asset(path) : path) : ""
+  );
+
+  const renderNewCollection = () => {
+    const listContainer = document.getElementById("new-collection-products");
+    const dotsContainer = document.getElementById("new-collection-dots");
+    const banner = document.getElementById("new-collection-banner") || document.querySelector(".fashion-banner");
+    const tagEl = document.getElementById("new-collection-tag");
+    const titleEl = document.getElementById("new-collection-title");
+    const metaEl = document.getElementById("new-collection-meta");
+    if (!listContainer || !banner) return;
+
+    const catalog = getCatalogProducts();
+    const taggedNew = catalog.filter((item) => String(item.tag || "").toUpperCase() === "NEW");
+    const collectionItems = taggedNew.length ? taggedNew : catalog.slice(0, 3);
+
+    if (!collectionItems.length) {
+      listContainer.innerHTML = '<p class="admin-empty">No new collection products found.</p>';
+      if (dotsContainer) dotsContainer.innerHTML = "";
+      return;
+    }
+
+    let activeIndex = 0;
+
+    const setActiveProduct = (index) => {
+      activeIndex = (index + collectionItems.length) % collectionItems.length;
+      const product = collectionItems[activeIndex];
+      const imageSrc = resolveAsset(product.image);
+
+      if (tagEl) tagEl.textContent = `${String(product.tag || "NEW").toUpperCase()} · ${product.category}`;
+      if (titleEl) titleEl.textContent = product.name;
+      if (metaEl) metaEl.textContent = `${money(product.price)} · Veluna Collection`;
+      if (!content.banner && imageSrc) {
+        banner.style.backgroundImage = `linear-gradient(90deg, rgba(48, 48, 75, .78), rgba(48, 48, 75, .18)), url("${imageSrc}")`;
+        banner.style.backgroundSize = "cover";
+        banner.style.backgroundPosition = "center";
+      }
+
+      if (dotsContainer) {
+        dotsContainer.querySelectorAll("button").forEach((dot, dotIndex) => {
+          const isCurrent = dotIndex === activeIndex;
+          dot.classList.toggle("is-active", isCurrent);
+          dot.setAttribute("aria-pressed", String(isCurrent));
+        });
+      }
+
+      listContainer.querySelectorAll(".new-collection-item").forEach((row, rowIndex) => {
+        row.classList.toggle("is-active", rowIndex === activeIndex);
+      });
+    };
+
+    if (dotsContainer) {
+      dotsContainer.innerHTML = collectionItems
+        .map((item, index) => `<button type="button" class="banner-dot" data-collection-index="${index}" aria-label="Show ${escapeHtml(item.name)}"></button>`)
+        .join("");
+    }
+
+    listContainer.innerHTML = collectionItems.map((product, index) => {
+      const imageSrc = resolveAsset(product.image);
+      const thumb = imageSrc
+        ? `<img src="${escapeHtml(imageSrc)}" alt="${escapeHtml(product.name)}">`
+        : "🛍️";
+      return `
+        <button type="button" class="new-collection-item" data-collection-index="${index}">
+          <span class="new-collection-thumb">${thumb}</span>
+          <span class="new-collection-info">
+            <strong>${escapeHtml(product.name)}</strong>
+            <small>${escapeHtml(product.category)} · ${escapeHtml(formatTag(product.tag))}</small>
+          </span>
+          <span class="new-collection-price">${money(product.price)}</span>
+        </button>`;
+    }).join("");
+
+    const handleSelect = (event) => {
+      const trigger = event.target.closest("[data-collection-index]");
+      if (!trigger) return;
+      setActiveProduct(Number(trigger.dataset.collectionIndex));
+    };
+
+    dotsContainer?.addEventListener("click", handleSelect);
+    listContainer.addEventListener("click", handleSelect);
+    setActiveProduct(0);
+  };
+
   const renderTopSellingProducts = () => {
     const container = document.getElementById("top-selling-products");
     if (!container) return;
 
-    const catalog = typeof products !== "undefined" && Array.isArray(products) ? products : [];
+    const catalog = getCatalogProducts();
     const tagPriority = {
       BESTSELLER: 5,
       POPULAR: 4,
@@ -433,11 +524,9 @@ document.addEventListener("DOMContentLoaded", () => {
         const rating = getProductRating(product);
         const stars = `${"★".repeat(rating)}${"☆".repeat(5 - rating)}`;
         const imageSrc = product.image
-          ? (window.Fashion?.asset ? window.Fashion.asset(product.image) : product.image)
-          : "";
+          ? (window.Fashion?.asset ? window.Fashion.asset(product.image) : product.image) : "";
         const thumb = imageSrc
-          ? `<img src="${escapeHtml(imageSrc)}" alt="${escapeHtml(product.name)}">`
-          : "🛍️";
+          ? `<img src="${escapeHtml(imageSrc)}" alt="${escapeHtml(product.name)}">`: "🛍️";
         const salesLabel = typeof product.sales === "number" ? `${product.sales} Sales` : "Sales";
 
         return `
@@ -457,6 +546,7 @@ document.addEventListener("DOMContentLoaded", () => {
       : '<p class="admin-empty">No products available.</p>';
   };
 
+  renderNewCollection();
   renderTopSellingProducts();
   renderProducts();
   renderCategories();

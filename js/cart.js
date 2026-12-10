@@ -1,13 +1,4 @@
-const products = [
-  { id: 1, name: "Everyday Linen Shirt", price: 1899, image: "assets/images/products/img.jpg" },
-  { id: 2, name: "Relaxed Fit Overshirt", price: 2299, image: "assets/images/products/img1.jpg" },
-  { id: 3, name: "Sculpted Mini Bag", price: 1499, image: "assets/images/products/img2.jpg" },
-  { id: 4, name: "Classic Cotton Tee", price: 899, image: "assets/images/products/img3.jpg" },
-  { id: 5, name: "Soft Knit Co-ord", price: 2799, image: "assets/images/products/img4.jpg" },
-  { id: 6, name: "Everyday Sunglasses", price: 1199, image: "assets/images/products/img5.jpg" },
-  { id: 7, name: "Tailored Wide-Leg Trouser", price: 2499, image: "assets/images/products/img6.jpg" },
-  { id: 8, name: "Minimal Leather Belt", price: 999, image: "assets/images/products/img7.jpg" },
-];
+const products = window.FashionCatalog || [];
 const readCart = () => JSON.parse(localStorage.getItem("fashionCart") || "[]");
 const saveCart = (cart) =>
   localStorage.setItem("fashionCart", JSON.stringify(cart));
