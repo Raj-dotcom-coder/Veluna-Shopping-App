@@ -113,7 +113,7 @@ document.addEventListener("DOMContentLoaded", () => {
     event.preventDefault();
     if (!modalForm.reportValidity() || !modalSubmit) return;
     const values = Object.fromEntries(new FormData(modalForm));
-    modalSubmit(values);
+    if (modalSubmit(values) === false) return;
     closeModal();
   };
 
@@ -369,10 +369,141 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelector(".fashion-banner").style.backgroundImage = `linear-gradient(90deg, rgba(0,0,0,.6), rgba(0,0,0,.05)), url("${content.banner}")`;
   }
 
+  const dashboardKey = "fashionAdminDashboard";
+  const dashboardCards = Array.from(document.querySelectorAll("#dashboard .dashboard-stats .dashboard-card"));
+  const dashboardCardDefaults = dashboardCards.map((card) => ({
+    label: card.querySelector(".stat-top span").textContent,
+    value: card.querySelector(".stat-top h2").textContent,
+    note: card.querySelector(".stat-top small").textContent,
+  }));
+  const chartLabels = Array.from(document.querySelectorAll(".chart-labels text"));
+  const dashboardSettings = {
+    cards: dashboardCardDefaults.map(() => ({ label: "", value: "", note: "", visible: true })),
+    chart: {
+      title: document.getElementById("sales-chart-title").textContent,
+      labels: chartLabels.map((label) => label.textContent),
+      values: [38, 75, 93, 82, 120, 25],
+    },
+  };
+  let savedDashboard = {};
+  try {
+    savedDashboard = JSON.parse(localStorage.getItem(dashboardKey)) || {};
+  } catch {
+    savedDashboard = {};
+  }
+  if (Array.isArray(savedDashboard.cards)) {
+    dashboardSettings.cards = dashboardSettings.cards.map((defaults, index) => {
+      const saved = savedDashboard.cards[index];
+      return saved && typeof saved === "object" ? {
+        label: typeof saved.label === "string" ? saved.label : defaults.label,
+        value: typeof saved.value === "string" ? saved.value : defaults.value,
+        note: typeof saved.note === "string" ? saved.note : defaults.note,
+        visible: typeof saved.visible === "boolean" ? saved.visible : defaults.visible,
+      } : defaults;
+    });
+  }
+  if (savedDashboard.chart && typeof savedDashboard.chart === "object") {
+    const savedChart = savedDashboard.chart;
+    if (typeof savedChart.title === "string") dashboardSettings.chart.title = savedChart.title;
+    if (Array.isArray(savedChart.labels) && savedChart.labels.length === chartLabels.length
+      && savedChart.labels.every((label) => typeof label === "string" && label.trim())) {
+      dashboardSettings.chart.labels = savedChart.labels;
+    }
+    if (Array.isArray(savedChart.values) && savedChart.values.length === chartLabels.length
+      && savedChart.values.every((value) => Number.isFinite(value) && value >= 0)) {
+      dashboardSettings.chart.values = savedChart.values;
+    }
+  }
+
+  const renderDashboardCards = () => {
+    dashboardCards.forEach((card, index) => {
+      const settings = dashboardSettings.cards[index];
+      card.querySelector(".stat-top span").textContent = settings.label || dashboardCardDefaults[index].label;
+      if (settings.value) card.querySelector(".stat-top h2").textContent = settings.value;
+      card.querySelector(".stat-top small").textContent = settings.note || dashboardCardDefaults[index].note;
+      card.hidden = !settings.visible;
+    });
+  };
+
+  const renderDashboardChart = () => {
+    const { labels, values, title } = dashboardSettings.chart;
+    const minimum = Math.min(...values);
+    const maximum = Math.max(...values);
+    const points = values.map((value, index) => {
+      const x = 35 + (555 / (values.length - 1)) * index;
+      const y = maximum === minimum ? 115 : 195 - ((value - minimum) / (maximum - minimum)) * 165;
+      return `${x} ${y}`;
+    });
+    document.getElementById("sales-chart-line").setAttribute("d", `M${points.join(" L")}`);
+    document.getElementById("sales-chart-area").setAttribute("d", `M${points.join(" L")} L590 215 L35 215 Z`);
+    chartLabels.forEach((label, index) => { label.textContent = labels[index]; });
+    document.getElementById("sales-chart-title").textContent = title || "Summary";
+  };
+
+  renderDashboardCards();
+  if (savedDashboard.chart) renderDashboardChart();
+
+  document.querySelectorAll("[data-customize-dashboard]").forEach((button) => button.addEventListener("click", () => {
+    const fields = [];
+    dashboardCards.forEach((card, index) => {
+      const settings = dashboardSettings.cards[index];
+      fields.push(
+        { name: `card${index}Label`, label: `Card ${index + 1} title`, value: settings.label || dashboardCardDefaults[index].label },
+        { name: `card${index}Value`, label: `Card ${index + 1} value (or Auto for the selected period)`, value: settings.value || card.querySelector(".stat-top h2").textContent },
+        { name: `card${index}Note`, label: `Card ${index + 1} supporting text`, value: settings.note || dashboardCardDefaults[index].note },
+        { name: `card${index}Visible`, label: `Card ${index + 1} visibility`, type: "select", options: ["Show", "Hide"], value: settings.visible ? "Show" : "Hide" },
+      );
+    });
+    fields.push(
+      { name: "chartTitle", label: "Graph title", value: dashboardSettings.chart.title },
+      { name: "chartLabels", label: "Graph labels (comma-separated)", value: dashboardSettings.chart.labels.join(", ") },
+      { name: "chartValues", label: "Graph values (six comma-separated numbers)", value: dashboardSettings.chart.values.join(", ") },
+    );
+    openModal("Customize Dashboard", fields, (values) => {
+      const labels = values.chartLabels.split(",").map((label) => label.trim());
+      const rawGraphValues = values.chartValues.split(",").map((value) => value.trim());
+      const graphValues = rawGraphValues.map(Number);
+      if (labels.length !== chartLabels.length || labels.some((label) => !label)
+        || graphValues.length !== chartLabels.length
+        || rawGraphValues.some((value) => !value)
+        || graphValues.some((value) => !Number.isFinite(value) || value < 0)) {
+        toast("Enter six graph labels and six non-negative numeric values.");
+        return false;
+      }
+
+      const nextSettings = {
+        cards: dashboardCards.map((card, index) => {
+          const enteredValue = values[`card${index}Value`].trim();
+          const currentValue = card.querySelector(".stat-top h2").textContent;
+          return {
+            label: values[`card${index}Label`].trim(),
+            value: enteredValue.toLowerCase() === "auto"
+              || (!dashboardSettings.cards[index].value && enteredValue === currentValue)
+              ? "" : enteredValue,
+            note: values[`card${index}Note`].trim(),
+            visible: values[`card${index}Visible`] === "Show",
+          };
+        }),
+        chart: {
+          title: values.chartTitle.trim(),
+          labels,
+          values: graphValues,
+        },
+      };
+      localStorage.setItem(dashboardKey, JSON.stringify(nextSettings));
+      dashboardSettings.cards = nextSettings.cards;
+      dashboardSettings.chart = nextSettings.chart;
+      renderDashboardCards();
+      renderDashboardChart();
+    });
+  }));
+
   document.getElementById("dashboard-period").addEventListener("change", (event) => {
     const periods = { month: ["35673", "$14,966", "26526", "32566"], week: ["8421", "$3,720", "6180", "824"], year: ["428420", "$178,392", "312840", "39120"] };
     const values = periods[event.target.value];
-    document.querySelectorAll(".dashboard-card .stat-top h2").forEach((element, index) => element.textContent = values[index]);
+    dashboardCards.forEach((card, index) => {
+      if (!dashboardSettings.cards[index].value) card.querySelector(".stat-top h2").textContent = values[index];
+    });
   });
   document.querySelectorAll(".more-btn").forEach((button) => {
     button.addEventListener("click", () => {

@@ -11,3 +11,7 @@ Open the project folder with a local development server (for example, VS Code Li
 - `css/` contains shared and page-specific stylesheets.
 - `js/` contains shared and page-specific scripts.
 - `assets/` contains images, icons, and fonts.
+
+## Admin dashboard
+
+Open `admin.html` and select **Customize Dashboard** from either the Admin Panel or Dashboard to edit card titles, values, supporting text, and visibility, as well as the sales graph title, labels, and data. Changes are saved in the browser's local storage for that browser.

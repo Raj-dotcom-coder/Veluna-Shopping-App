@@ -81,7 +81,10 @@
                     <h1>Admin Panel</h1>
                     <p>Welcome back to Veluna Studio. Manage catalog, orders, customers, and storefront content.</p>
                 </div>
-                <button type="button" class="button" data-section="dashboard">Open Dashboard ↗</button>
+                <div class="dashboard-controls">
+                    <button type="button" class="btn-soft" data-customize-dashboard>Customize Dashboard</button>
+                    <button type="button" class="button" data-section="dashboard">Open Dashboard ↗</button>
+                </div>
             </div>
 
             <div class="dashboard-stats">
@@ -217,11 +220,14 @@
             <h1>Dashboard Overview</h1>
             <p>Welcome back! Here's what's happening with your store.</p>
         </div>
-        <select class="dashboard-date" id="dashboard-period" aria-label="Dashboard reporting period">
-            <option value="month">This Month</option>
-            <option value="week">This Week</option>
-            <option value="year">This Year</option>
-        </select>
+        <div class="dashboard-controls">
+            <select class="dashboard-date" id="dashboard-period" aria-label="Dashboard reporting period">
+                <option value="month">This Month</option>
+                <option value="week">This Week</option>
+                <option value="year">This Year</option>
+            </select>
+            <button type="button" class="button" data-customize-dashboard>Customize Dashboard</button>
+        </div>
     </div>
 
     <!-- TOP STATISTICS -->
@@ -254,7 +260,7 @@
                     <small>Increased by 7.35%</small>
                 </div>
                 <div class="stat-icon">＄</div>
-            </div>
+            </div>                                                  
             <div class="mini-bars">
                 <i style="height:15px"></i>
                 <i style="height:25px"></i>
@@ -324,7 +330,7 @@
         <div class="dashboard-panel summary-panel">
 
             <div class="panel-heading">
-                <h3>Summary</h3>
+                <h3 id="sales-chart-title">Summary</h3>
             </div>
 
             <div class="summary-numbers">
@@ -364,7 +370,7 @@
                         <line x1="35" y1="215" x2="590" y2="215"/>
                     </g>
 
-                    <path d="M35 145
+                    <path id="sales-chart-area" d="M35 145
                              C85 125 100 85 160 100
                              S245 135 300 112
                              S380 110 430 145
@@ -372,7 +378,7 @@
                              L590 215 L35 215 Z"
                           fill="url(#salesFill)"/>
 
-                    <path d="M35 145
+                    <path id="sales-chart-line" d="M35 145
                              C85 125 100 85 160 100
                              S245 135 300 112
                              S380 110 430 145
