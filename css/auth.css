@@ -9,6 +9,18 @@
   width: min(100%, 500px);
   padding: clamp(1.5rem, 5vw, 3rem);
 }
+.auth-logo {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 10px;
+  line-height: 0;
+}
+.auth-logo img {
+  display: block;
+  width: clamp(120px, 32vw, 180px);
+  height: 70px;
+  object-fit: contain;
+}
 .auth-card .text-font {
   font-size: clamp(2rem, 5vw, 2.8rem);
   font-weight: 800;

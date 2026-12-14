@@ -1,9 +1,10 @@
-html {
-  font-size: 93.75%;
+:root {
+  font-size: 106.25%;
 }
 
 .profile-page {
   padding-top: 42px;
+  line-height: 1.45;
 }
 
 .profile-heading {
@@ -15,6 +16,7 @@ html {
 }
 
 .profile-heading .page-title {
+  font-family: inherit;
   margin-bottom: 10px;
   line-height: 1.05;
 }
@@ -75,14 +77,14 @@ html {
   color: #fff;
   background: linear-gradient(145deg, #7770a8, #c58f91);
   box-shadow: var(--shadow);
-  font-family: Georgia, serif;
+  font-family: inherit;
   font-size: 1.25rem;
   font-weight: 700;
 }
 
 .profile-identity h2 {
   margin: 0 0 5px;
-  font-family: Georgia, serif;
+  font-family: inherit;
   font-size: 2rem;
 }
 
@@ -167,7 +169,7 @@ html {
 
 .profile-section-heading h2 {
   margin: 5px 0 0;
-  font-family: Georgia, serif;
+  font-family: inherit;
   font-size: clamp(1.45rem, 3vw, 1.85rem);
   line-height: 1.15;
 }
@@ -460,7 +462,7 @@ html {
   border-radius: 12px;
   color: #7770a8;
   background: linear-gradient(145deg, #e6e2ff, #f8dce1);
-  font-family: Georgia, serif;
+  font-family: inherit;
   font-size: 1.05rem;
   font-weight: 700;
 }
@@ -593,7 +595,7 @@ html {
 .profile-coupon-value {
   grid-row: span 2;
   color: #625e86;
-  font-family: Georgia, serif;
+  font-family: inherit;
   font-size: 1.13rem;
   font-weight: 700;
   white-space: nowrap;

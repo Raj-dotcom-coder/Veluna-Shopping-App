@@ -1,8 +1,8 @@
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
   const profile = document.querySelector(".profile-page");
   if (!profile) return;
 
-  const session = JSON.parse(localStorage.getItem("fashionDemoSession") || "null");
+  const session = await Fashion.getSession();
   if (!session || typeof session.email !== "string") return;
 
   const sectionButtons = profile.querySelectorAll("[data-profile-section]");

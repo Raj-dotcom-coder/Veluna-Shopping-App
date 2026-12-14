@@ -6,6 +6,7 @@
   flex: 1;
   min-height: 100vh;
   min-height: 100dvh;
+  line-height: 1.45;
 }
 
 .admin-sidebar {
@@ -37,7 +38,7 @@
 
 .admin-brand h2 {
   margin: 5px 0 0;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: inherit;
   font-size: 1.5rem;
   color: var(--ink);
 }
@@ -117,7 +118,7 @@
 
 .admin-profile-identity h2 {
   margin: 0 0 3px;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: inherit;
   font-size: 1.15rem;
 }
 
@@ -223,7 +224,7 @@
 
 .dashboard-heading h1,
 .admin-section-header h1 {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: inherit;
   font-size: clamp(1.65rem, 2.8vw, 2.05rem);
   margin: 6px 0 6px;
   line-height: 1.1;
@@ -312,7 +313,7 @@
 }
 
 .stat-top h2 {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: inherit;
   font-size: 1.75rem;
   margin: 8px 0 6px;
 }
@@ -388,7 +389,7 @@
 }
 
 .panel-heading h3 {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: inherit;
   font-size: 0.98rem;
   font-weight: 700;
   margin: 0;
@@ -442,7 +443,7 @@
 
 .chart-labels text {
   fill: #777;
-  font-size: 11px;
+  font-size: 0.7rem;
 }
 
 /* TOP PRODUCTS */
@@ -468,7 +469,7 @@
   border-radius: 14px;
   display: grid;
   place-items: center;
-  font-size: 24px;
+  font-size: 1.5rem;
   background: var(--cream);
 }
 
@@ -478,18 +479,18 @@
 }
 
 .product-info h4 {
-  font-size: 12px;
+  font-size: 0.75rem;
   margin: 0 0 4px;
 }
 
 .product-info span {
   color: #e6b83f;
-  font-size: 11px;
+  font-size: 0.7rem;
 }
 
 .product-info small {
   display: block;
-  font-size: 10px;
+  font-size: 0.65rem;
   color: #929292;
   margin-top: 4px;
 }
@@ -500,13 +501,13 @@
 }
 
 .product-price strong {
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 .product-price small {
   display: block;
   color: #999;
-  font-size: 10px;
+  font-size: 0.65rem;
   margin-top: 4px;
 }
 
@@ -547,7 +548,7 @@
   color: white;
   display: grid;
   place-items: center;
-  font-size: 13px;
+  font-size: 0.82rem;
 }
 
 .yellow {
@@ -572,18 +573,18 @@
 }
 
 .activity-item strong {
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 
 .activity-item p {
-  font-size: 10px;
+  font-size: 0.65rem;
   color: #888;
   margin: 4px 0 0;
 }
 
 .activity-item small {
   color: #999;
-  font-size: 10px;
+  font-size: 0.65rem;
   white-space: nowrap;
 }
 
@@ -594,7 +595,7 @@
 }
 
 .recent-product-content h4 {
-  font-size: 12px;
+  font-size: 0.75rem;
   margin: 0 0 15px;
 }
 
@@ -612,17 +613,17 @@
 }
 
 .banner-overlay span {
-  font-size: 10px;
+  font-size: 0.65rem;
   letter-spacing: 2px;
 }
 
 .banner-overlay h2 {
-  font-size: 24px;
+  font-size: 1.5rem;
   margin: 10px 0;
 }
 
 .banner-overlay p {
-  font-size: 11px;
+  font-size: 0.7rem;
 }
 
 .banner-dots {
@@ -741,7 +742,7 @@
   color: #4c3a2e;
   display: grid;
   place-items: center;
-  font-size: 11px;
+  font-size: 0.7rem;
   font-weight: bold;
 }
 
@@ -763,18 +764,18 @@
 
 .customer-row strong {
   display: block;
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 
 .customer-row small {
   display: block;
-  font-size: 10px;
+  font-size: 0.65rem;
   color: #999;
   margin-top: 4px;
 }
 
 .customer-row>span {
-  font-size: 20px;
+  font-size: 1.25rem;
 }
 
 /* RESPONSIVE DESIGN */
@@ -981,7 +982,7 @@
 
 .admin-section h1 {
   margin-top: 0;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: inherit;
 }
 
 .admin-toolbar {
@@ -1133,7 +1134,7 @@
 
 .admin-modal-heading h2 {
   margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: inherit;
   font-size: 1.35rem;
 }
 
@@ -1204,7 +1205,7 @@
 
 .content-box h2 {
   margin-top: 0;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: inherit;
   font-size: 1.1rem;
 }
 

@@ -69,7 +69,7 @@ window.toggleWishlist = function (id) {
     w.includes(id) ? "Saved to wishlist." : "Removed from wishlist.",
   );
 };
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
   const featured = document.getElementById("featured-products");
   if (featured)
     featured.innerHTML = products.slice(0, 4).map(productCard).join("");
@@ -105,16 +105,16 @@ document.addEventListener("DOMContentLoaded", () => {
     const reviewList = detail.querySelector("[data-product-reviews]");
     const reviewForm = detail.querySelector("[data-product-review-form]");
     const signInPrompt = detail.querySelector("[data-review-sign-in]");
-    const session = JSON.parse(localStorage.getItem("fashionDemoSession") || "null");
+    const session = await Fashion.getSession();
     const signedIn = session && typeof session.email === "string" && typeof session.name === "string";
     reviewForm.hidden = !signedIn;
     signInPrompt.hidden = Boolean(signedIn);
     renderProductReviews(reviewList, p.id);
-    reviewForm.addEventListener("submit", (event) => {
+    reviewForm.addEventListener("submit", async (event) => {
       event.preventDefault();
       if (!reviewForm.reportValidity()) return;
 
-      const currentSession = JSON.parse(localStorage.getItem("fashionDemoSession") || "null");
+      const currentSession = await Fashion.getSession();
       if (!currentSession || typeof currentSession.email !== "string" || typeof currentSession.name !== "string") {
         reviewForm.hidden = true;
         signInPrompt.hidden = false;

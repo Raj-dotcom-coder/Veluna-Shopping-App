@@ -2,9 +2,25 @@
   const script = document.currentScript;
   if (!script) return;
   const siteRoot = new URL("../", script.src);
+  const apiBase = new URL("api/", siteRoot);
+  let sessionPromise;
+
+  function getSession() {
+    if (!sessionPromise) {
+      sessionPromise = fetch(new URL("me", apiBase), { credentials: "same-origin" })
+        .then((response) => (response.ok ? response.json() : { user: null }))
+        .then((data) => data.user)
+        .catch((error) => {
+          console.error("Could not check the current session:", error);
+          return null;
+        });
+    }
+    return sessionPromise;
+  }
 
   window.Fashion = {
     asset: (path) => new URL(path, siteRoot).href,
+    getSession,
     money: (value) =>
       new Intl.NumberFormat("en-IN", {
         style: "currency",
@@ -80,7 +96,8 @@
     const count = cart.reduce((sum, item) => sum + item.qty, 0);
     const countEl = container.querySelector("[data-cart-count]");
     if (countEl) countEl.textContent = count;
-    const isLoggedIn = Boolean(localStorage.getItem("fashionDemoSession"));
+    const user = await getSession();
+    const isLoggedIn = Boolean(user);
     container.querySelectorAll("[data-auth-required]").forEach((el) => {
       el.hidden = !isLoggedIn;
     });
@@ -93,11 +110,21 @@
     loadComponent(container).catch((error) => console.error(error));
   });
 
-  document.addEventListener("click", (event) => {
+  document.addEventListener("click", async (event) => {
     const logout = event.target.closest("[data-logout]");
     if (logout) {
       event.preventDefault();
-      localStorage.removeItem("fashionDemoSession");
+      try {
+        const response = await fetch(new URL("logout", apiBase), {
+          method: "POST",
+          credentials: "same-origin",
+        });
+        if (!response.ok) throw new Error("Logout request failed.");
+      } catch (error) {
+        console.error("Could not log out:", error);
+        window.Fashion.toast("Could not log out. Please try again.");
+        return;
+      }
       window.location.href = new URL("auth/login.html", siteRoot).href;
       return;
     }
