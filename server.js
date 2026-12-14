@@ -13,6 +13,11 @@ const mongoUri = process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/fashion_s
 const sessionSecret =
   process.env.SESSION_SECRET || "local-development-secret-change-before-deploying";
 const isProduction = process.env.NODE_ENV === "production";
+
+if (isProduction && !process.env.MONGODB_URI) {
+  throw new Error("Set MONGODB_URI to your MongoDB Atlas connection string in production.");
+}
+
 const mongoClient = new MongoClient(mongoUri);
 
 if (
@@ -35,6 +40,7 @@ app.use(
     saveUninitialized: false,
     store: MongoStore.create({
       mongoUrl: mongoUri,
+      dbName: "fashion_store",
       collectionName: "sessions",
       ttl: 7 * 24 * 60 * 60,
     }),
@@ -243,7 +249,7 @@ app.use((error, req, res, next) => {
 
 async function start() {
   await mongoClient.connect();
-  const db = mongoClient.db();
+  const db = mongoClient.db("fashion_store");
   await db.collection("users").createIndex({ email: 1 }, { unique: true });
   await seedAdmin(db.collection("users"));
   app.locals.db = db;
