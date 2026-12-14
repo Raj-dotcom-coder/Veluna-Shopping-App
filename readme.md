@@ -15,10 +15,11 @@ To create an administrator account, set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.
 
 ## Deploy with MongoDB Atlas and Render
 
-1. Create a MongoDB Atlas cluster and a database user with read/write access. In **Network Access**, allow connections from your Render service. If your Render plan does not provide fixed outbound IPs, Atlas may require `0.0.0.0/0`; use a dedicated database user with a strong password.
-2. In Atlas, choose **Connect** → **Drivers** and copy the connection string. Replace the username and password placeholders, URL-encode special characters in the password, and use `fashion_store` as the database name if you include one in the URI.
-3. In Render, create a **Blueprint** from this repository and apply the `render.yaml` configuration. When prompted, set `MONGODB_URI` to the Atlas connection string. Render generates `SESSION_SECRET` for you.
-4. After deployment, open `https://<your-render-service>.onrender.com/api/health`. A healthy service returns `{"status":"ok","database":"connected"}`. The website and its API are served from the same Render service.
+1. Create a MongoDB Atlas cluster and a dedicated database user with `readWrite` access to the `fashion_store` database only.
+2. In Atlas **Network Access**, add the outbound IP ranges listed in your Render service's **Connect** → **Outbound** panel. Add your current IP separately if you also need local development access; avoid opening access to `0.0.0.0/0`.
+3. In Atlas, choose **Connect** → **Drivers** and copy the connection string. Replace the username and password placeholders and URL-encode any special characters in the password.
+4. For an existing Render service connected to this repository, set `MONGODB_URI` in its **Environment** settings. For a new service, create a **Blueprint** from this repository using `render.yaml`; Render generates `SESSION_SECRET`.
+5. After deployment, check `https://veluna-shopping-app.onrender.com/api/health` (or your service URL). A healthy service returns `{"status":"ok","database":"connected"}`. The website and API are served by the same Render service.
 
 The Render service requires `NODE_ENV=production`, `MONGODB_URI`, and a `SESSION_SECRET` of at least 32 characters. To seed an administrator during startup, optionally set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in Render's environment settings. Do not commit Atlas credentials or secrets to the repository.
 
