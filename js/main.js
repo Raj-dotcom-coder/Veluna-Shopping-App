@@ -1,4 +1,24 @@
 (() => {
+  const githubPagesRepoPath = "/Veluna-Shopping-App";
+  if (window.location.hostname === "raj-dotcom-coder.github.io") {
+    const pathname = window.location.pathname;
+    if (
+      pathname === githubPagesRepoPath ||
+      pathname === `${githubPagesRepoPath}/` ||
+      pathname.startsWith(`${githubPagesRepoPath}/`)
+    ) {
+      const appPath = pathname.slice(githubPagesRepoPath.length).replace(/^\//, "");
+      const destination = new URL(
+        appPath || "index.html",
+        "https://veluna-shopping-app.onrender.com/",
+      );
+      destination.search = window.location.search;
+      destination.hash = window.location.hash;
+      window.location.replace(destination.href);
+      return;
+    }
+  }
+
   const script = document.currentScript;
   if (!script) return;
   const siteRoot = new URL("../", script.src);

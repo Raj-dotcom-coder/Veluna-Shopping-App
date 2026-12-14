@@ -23,6 +23,8 @@ To create an administrator account, set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.
 
 The Render service requires `NODE_ENV=production`, `MONGODB_URI`, and a `SESSION_SECRET` of at least 32 characters. To seed an administrator during startup, optionally set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in Render's environment settings. Do not commit Atlas credentials or secrets to the repository.
 
+GitHub Pages cannot handle the app's API requests or session cookies. Visiting this repository's GitHub Pages site redirects to the Render-hosted app, where authentication works.
+
 ## Project structure
 
 - `index.html` and `pages/` contain the site pages.
